@@ -86,9 +86,12 @@ const App = () => {
         setTimeout(resolve, 8000);
       });
 
-    // All assets that should be warm before the loader drops
-    const imageAssets = [carens_chopped, tbdLogo, lnm, shikshaLogo];
-    const videoAssets = [animatedPfp, delhiMetroVideo];
+    // Dynamically grab all images and videos from the assets folder using Vite's glob import
+    const imageModules = import.meta.glob('./assets/*.{png,jpg,jpeg,svg,webp}', { eager: true, import: 'default' });
+    const videoModules = import.meta.glob('./assets/*.{mp4,webm}', { eager: true, import: 'default' });
+
+    const imageAssets = Object.values(imageModules);
+    const videoAssets = Object.values(videoModules);
 
     const allReady = Promise.all([
       minTimer,
