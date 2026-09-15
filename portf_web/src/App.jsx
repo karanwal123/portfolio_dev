@@ -40,6 +40,7 @@ import lnm from "./assets/lnm.png";
 import shikshaLogo from "./assets/shiksha_retro.png";
 import delhiMetroVideo from "./assets/that_is_delhi_mertro_blue_lin_gwr_video_mvp.mp4";
 import { ExternalLink } from "lucide-react";
+import idc_at_this_point_btw from "./assets/idc_at_this_point_btw.jpeg";
 
 // Main App Component with Routing Logic
 const App = () => {
@@ -268,6 +269,8 @@ const HomePage = () => {
     useRef(null),
   ];
   const [showTipWindow, setShowTipWindow] = useState(true);
+  const [tipStep, setTipStep] = useState(1);
+  const [isImageExpanded, setIsImageExpanded] = useState(false);
 
   return (
     <div>
@@ -281,12 +284,16 @@ const HomePage = () => {
           initial={{ x: "-50%", y: "-50%" }}
           whileDrag={{ cursor: "move" }}
         >
-          <div className="w-80 bg-[#c0c0c0] border-t-2 border-l-2 border-r-2 border-b-2 border-t-white border-l-white border-r-black border-b-black shadow-[4px_4px_0_0_#000]">
+          <div className={`${isImageExpanded ? "w-[90vw] max-w-lg" : "w-80"} transition-all duration-300 bg-[#c0c0c0] border-t-2 border-l-2 border-r-2 border-b-2 border-t-white border-l-white border-r-black border-b-black shadow-[4px_4px_0_0_#000]`}>
             {/* Title Bar */}
             <div className="bg-[#000080] px-2 py-1 flex items-center justify-between text-white cursor-move">
               <span className="text-sm select-none">Ssup Twin</span>
               <button
-                onClick={() => setShowTipWindow(false)}
+                onClick={() => {
+                  setShowTipWindow(false);
+                  setTipStep(1);
+                  setIsImageExpanded(false);
+                }}
                 className="px-2 bg-[#c0c0c0] text-black border border-black hover:bg-[#ddd] active:bg-[#aaa]"
               >
                 ✕
@@ -296,20 +303,47 @@ const HomePage = () => {
             {/* Content */}
             <div className="p-4 flex flex-col gap-4">
               <div className="flex gap-4 items-start">
-                <Lightbulb className="w-12 h-12 text-black flex-shrink-0" />
-                <p className="text-sm select-none">
-                  Don't talk about academic and CGPA
-                </p>
+                {tipStep === 1 ? (
+                  <>
+                    <Lightbulb className="w-12 h-12 text-black flex-shrink-0" />
+                    <p className="text-sm select-none">
+                      Don't talk about academic and CGPA
+                    </p>
+                  </>
+                ) : (
+                  <div className="flex flex-col gap-2 w-full">
+                    <img 
+                      src={idc_at_this_point_btw} 
+                      alt="IDC at this point btw" 
+                      className={`w-full object-contain cursor-pointer border-2 border-black bg-white transition-all duration-300 ${isImageExpanded ? "h-[60vh]" : "h-32"}`}
+                      onClick={() => setIsImageExpanded(!isImageExpanded)}
+                      title="Click to expand/collapse"
+                    />
+                  </div>
+                )}
               </div>
 
               {/* Buttons */}
               <div className="flex justify-end gap-2">
-                <button
-                  onClick={() => setShowTipWindow(false)}
-                  className="px-6 py-1 border-t-2 border-l-2 border-r-2 border-b-2 border-t-white border-l-white border-r-black border-b-black active:border-t-black active:border-l-black active:border-r-white active:border-b-white bg-[#c0c0c0]"
-                >
-                  OK
-                </button>
+                {tipStep === 1 ? (
+                  <button
+                    onClick={() => setTipStep(2)}
+                    className="px-6 py-1 border-t-2 border-l-2 border-r-2 border-b-2 border-t-white border-l-white border-r-black border-b-black active:border-t-black active:border-l-black active:border-r-white active:border-b-white bg-[#c0c0c0]"
+                  >
+                    Next
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => {
+                      setShowTipWindow(false);
+                      setTipStep(1);
+                      setIsImageExpanded(false);
+                    }}
+                    className="px-6 py-1 border-t-2 border-l-2 border-r-2 border-b-2 border-t-white border-l-white border-r-black border-b-black active:border-t-black active:border-l-black active:border-r-white active:border-b-white bg-[#c0c0c0]"
+                  >
+                    OK
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -321,7 +355,11 @@ const HomePage = () => {
           <ArrowLeft size={18} />
         </button>
         <button
-          onClick={() => setShowTipWindow(true)}
+          onClick={() => {
+            setTipStep(1);
+            setIsImageExpanded(false);
+            setShowTipWindow(true);
+          }}
           className="p-1.5 border-2 border-black hover:bg-gray-100 flex items-center gap-1"
         >
           <Lightbulb size={18} />
