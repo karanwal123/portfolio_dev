@@ -371,7 +371,7 @@ const HomePage = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-6">
-        {/* Row 1: About Me & ShikshaLokam */}
+        {/* Row 1: About Me */}
         <div
           ref={cardRefs[0]}
           className="flex flex-col border-2 border-black bg-[#FFE7A0] p-3 lg:p-4"
@@ -383,23 +383,18 @@ const HomePage = () => {
         </div>
         <div
           ref={cardRefs[1]}
-          className="flex flex-col border-2 border-black bg-[#F8F8F8] p-3 lg:p-4"
+          className="flex flex-col border-2 border-black bg-[#F8F8F8] p-3 lg:p-4 lg:row-span-2"
         >
           <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-4">
             Work experience
           </h2>
-          <ShikshaLokamCard />
+          <div className="flex flex-col gap-3 lg:gap-4 flex-1">
+            <ShikshaLokamCard />
+            <TravelBuddyCard />
+          </div>
         </div>
 
-        {/* Row 2: Travel Buddy & Education */}
-        <div
-          className="flex flex-col border-2 border-black bg-[#F8F8F8] p-3 lg:p-4"
-        >
-          <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-4">
-            Previous experience
-          </h2>
-          <TravelBuddyCard />
-        </div>
+        {/* Row 2: Education */}
         <div
           ref={cardRefs[2]}
           className="flex flex-col border-2 border-black bg-[#E8F4FD] p-3 lg:p-4"
@@ -704,7 +699,7 @@ const ProfileCard = () => {
     </>
   );
 };
-// Work Experience Card Components (split for grid layout)
+// Work Experience Card Components
 const ShikshaLokamCard = () => {
   const [showSlLogoPopup, setShowSlLogoPopup] = useState(false);
 
@@ -742,7 +737,7 @@ const ShikshaLokamCard = () => {
         </motion.div>
       )}
 
-      <div className="border-2 border-black bg-[#F8F8F8] p-3 sm:p-4">
+      <div className="border-2 border-black bg-[#F8F8F8] p-3 sm:p-4 flex-1">
         <div className="flex items-center gap-4 mb-4">
           <div
             className="w-16 h-16 border-2 border-black bg-white flex items-center justify-center flex-shrink-0 cursor-pointer hover:bg-gray-100 transition-colors"
@@ -760,7 +755,7 @@ const ShikshaLokamCard = () => {
           </div>
           <div className="flex-1">
             <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold mb-0.5">
-              Product Intern
+              AI Engineer Intern
             </h3>
             <p className="text-sm sm:text-base text-gray-600 mb-0.5">
               ShikshaLokam
@@ -829,7 +824,7 @@ const TravelBuddyCard = () => {
         </motion.div>
       )}
 
-      <div className="border-2 border-black bg-[#F8F8F8] p-3 sm:p-4">
+      <div className="border-2 border-black bg-[#F8F8F8] p-3 sm:p-4 flex-1">
         <div className="flex items-center gap-4 mb-4">
           <div
             className="w-16 h-16 border-2 border-black bg-white flex items-center justify-center flex-shrink-0 cursor-pointer hover:bg-gray-100 transition-colors"
@@ -917,7 +912,7 @@ const EducationCard = () => {
         </motion.div>
       )}
 
-      <div className="border-2 border-black bg-[#F8F8F8] p-3 sm:p-4">
+      <div className="border-2 border-black bg-[#F8F8F8] p-3 sm:p-4 flex-1">
         <div className="flex items-center gap-4 mb-4">
           <div
             className="w-16 h-16 border-2 border-black bg-white flex items-center justify-center flex-shrink-0 cursor-pointer hover:bg-gray-100 transition-colors"
