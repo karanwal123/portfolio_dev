@@ -38,6 +38,7 @@ import MediumArticlesPage from "./components/MediumArticlesPage";
 import MusicPage from "./components/MusicPage";
 import lnm from "./assets/lnm.png";
 import shikshaLogo from "./assets/shiksha_retro.png";
+import kukuLogo from "./assets/kuku__logo.png";
 import delhiMetroVideo from "./assets/that_is_delhi_mertro_blue_lin_gwr_video_mvp.mp4";
 import { ExternalLink } from "lucide-react";
 import idc_at_this_point_btw from "./assets/idc_at_this_point_btw.jpeg";
@@ -389,6 +390,7 @@ const HomePage = () => {
             Work experience
           </h2>
           <div className="flex flex-col gap-3 lg:gap-4 flex-1">
+            <KukuCard />
             <ShikshaLokamCard />
             <TravelBuddyCard />
           </div>
@@ -700,6 +702,76 @@ const ProfileCard = () => {
   );
 };
 // Work Experience Card Components
+const KukuCard = () => {
+  const [showKukuLogoPopup, setShowKukuLogoPopup] = useState(false);
+
+  return (
+    <>
+      {/* Popup Logo Window — Kuku */}
+      {showKukuLogoPopup && (
+        <motion.div
+          drag
+          dragMomentum={false}
+          dragConstraints={{ left: -500, right: 500, top: -300, bottom: 300 }}
+          className="fixed top-1/2 left-1/2 z-50"
+          initial={{ scale: 0.8, opacity: 0, x: "-50%", y: "-50%" }}
+          animate={{ scale: 1, opacity: 1, x: "-50%", y: "-50%" }}
+          exit={{ scale: 0.8, opacity: 0 }}
+        >
+          <div className="w-72 sm:w-96 bg-[#c0c0c0] border-t-2 border-l-2 border-r-2 border-b-2 border-t-white border-l-white border-r-black border-b-black shadow-[4px_4px_0_0_#000]">
+            <div className="bg-[#000080] px-2 py-1 flex items-center justify-between text-white cursor-move">
+              <span className="text-xs">Kuku Logo</span>
+              <button
+                onClick={() => setShowKukuLogoPopup(false)}
+                className="px-2 bg-[#c0c0c0] text-black border border-black hover:bg-[#ddd] active:bg-[#aaa]"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="flex items-center justify-center bg-white p-4">
+              <img
+                src={kukuLogo}
+                alt="Kuku Logo Large"
+                className="w-52 h-52 sm:w-64 sm:h-64 object-contain"
+              />
+            </div>
+          </div>
+        </motion.div>
+      )}
+
+      <div className="border-2 border-black bg-[#F8F8F8] p-3 sm:p-4">
+        <div className="flex items-center gap-4">
+          <div
+            className="w-16 h-16 border-2 border-black bg-white flex items-center justify-center flex-shrink-0 cursor-pointer hover:bg-gray-100 transition-colors"
+            onClick={() => setShowKukuLogoPopup(true)}
+            onMouseEnter={() => setShowKukuLogoPopup(true)}
+            onMouseLeave={() => setShowKukuLogoPopup(false)}
+            tabIndex={0}
+            aria-label="Show Kuku Logo"
+          >
+            <img
+              src={kukuLogo}
+              alt="Kuku Logo"
+              className="w-full h-full object-contain"
+            />
+          </div>
+          <div className="flex-1">
+            <div className="flex items-center gap-2 flex-wrap mb-0.5">
+              <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold">
+                AI Engineer Intern
+              </h3>
+              <span className="px-2 py-0.5 text-[10px] sm:text-xs font-semibold border border-black bg-[#FFE7A0] whitespace-nowrap">
+                Upcoming
+              </span>
+            </div>
+            <p className="text-sm sm:text-base text-gray-600">Kuku</p>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
 const ShikshaLokamCard = () => {
   const [showSlLogoPopup, setShowSlLogoPopup] = useState(false);
 
